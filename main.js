@@ -170,9 +170,14 @@ async function handleRegenerateSingleMeal(dayIndex, mealIndex, mealName) {
         
         // Add the new recipe
         updatedRecipes[newRecipe.id] = newRecipe;
+
+        // Create a deep copy of the menu to update it
+        const updatedMenu = JSON.parse(JSON.stringify(previewData.menu));
+        // Update the meal name in the copied menu
+        updatedMenu[dayIndex].meals[mealIndex].name = newRecipe.name;
         
-        // Update state and re-render
-        await updateState({ previewData: { ...previewData, recipes: updatedRecipes } }, true);
+        // Update state with new menu and recipes, then re-render
+        await updateState({ previewData: { ...previewData, menu: updatedMenu, recipes: updatedRecipes } }, true);
         ui.renderPreviewMenu(getState().previewData.menu, getState().previewData.recipes);
         
         ui.hideNotification();
